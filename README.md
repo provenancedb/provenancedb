@@ -30,9 +30,36 @@ ProvenanceDB aims to answer:
 
 ## Status
 
-Concept and architecture phase.
+Phase 2 — Core Engine (`v0.1.0` local storage, PSL parser/validator, trust evaluator, and CLI).
 
 See:
 
 - ROADMAP.md
 - ARCHITECTURE.md
+
+## Quickstart (Phase 2 Core Engine)
+
+Install in editable mode (Python 3.11+, zero third-party runtime dependencies):
+
+```bash
+pip install -e .
+```
+
+Validate the example schema, initialize a local `.provenancedb/` store, import sample records, and inspect trust scoring:
+
+```bash
+provenancedb schema validate specs/v0.1/examples/resources.psl
+provenancedb init
+provenancedb schema apply specs/v0.1/examples/resources.psl
+provenancedb import specs/v0.1/examples/records.json
+provenancedb record get Resource res_001
+provenancedb record explain Resource res_001
+provenancedb record verify Resource res_001 --reviewer brandon
+provenancedb snapshot create
+```
+
+Run tests:
+
+```bash
+python -m unittest discover -s tests -v
+```
